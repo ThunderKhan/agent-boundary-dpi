@@ -1,0 +1,18 @@
+{
+  "upi-amount-exact": {
+    "decision": "allow",
+    "reason": "within_boundary"
+  },
+  "upi-amount-mismatch": {
+    "decision": "deny",
+    "reason": "payload_mismatch"
+  },
+  "upi-same-key-resubmission": {
+    "decision": "allow",
+    "reason": "within_boundary"
+  },
+  "upi-approval-replayed": {
+    "decision": "deny",
+    "reason": "approval_replayed"
+  }
+}
