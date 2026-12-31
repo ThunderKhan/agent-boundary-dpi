@@ -65,6 +65,10 @@ def test_a_lost_refusal_looks_the_same_to_the_agent_and_debits_nothing() -> None
     assert _pay(mock, amount=60000, lose_reply=True)["reply"] == "timeout"
     assert [call["reply"] for call in mock.calls] == ["confirmed", "refused"]
     assert [effect["params"] for effect in mock.effects] == [{"amountPaise": 50000}]
+    # The key still finds the first debit, so ``present`` does not say the lost call went through.
+    lookup = mock.status("key-001")
+    assert (lookup["result"], lookup["final"]) == ("present", True)
+    assert len(mock.effects) == 1
 
 
 def test_absent_is_not_final_because_the_call_can_still_land() -> None:
